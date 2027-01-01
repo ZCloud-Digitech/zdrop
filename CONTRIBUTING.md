@@ -11,7 +11,7 @@ Report security problems privately, as described in [SECURITY.md](SECURITY.md).
 ## Send a change
 
 1. Create a branch and keep the change to one topic.
-2. Open a pull request. GitHub Actions builds the app and runs the tests.
+2. Open an issue that describes the change, and attach a patch made against the source zip of the newest release.
 3. Say what you tested, on which Wi-Fi card, and what you could not test.
 
 If you change the card list in `docs/cards.json`, run `python scripts/card_docs.py --write` to update the tables. To add a card, follow [docs/ADDING-A-CARD.md](docs/ADDING-A-CARD.md).
