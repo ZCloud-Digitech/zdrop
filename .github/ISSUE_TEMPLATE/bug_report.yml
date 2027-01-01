@@ -1,0 +1,45 @@
+# Modified for Z Drop by Z Cloud Digitech, 2026-12-31. See FORK-NOTICE.md.
+name: Bug report
+description: Z Drop does not work or shows an error
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        First create a diagnostic report: Start menu → **Z Drop** → **Z Drop - diagnostic report**. It saves two files on your Desktop and copies the report to the clipboard.
+
+        Network names, addresses, your user name and computer name are replaced with placeholders. Please still read the report before you post it.
+  - type: input
+    id: version
+    attributes:
+      label: Z Drop version
+      placeholder: "3.8.12"
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Wi-Fi card
+      description: Shown in Device Manager under Network adapters
+      placeholder: Intel Wi-Fi 6 AX201
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Phone or other device
+      placeholder: iPhone 15, iOS 26
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you saw and what you expected
+    validations:
+      required: true
+  - type: textarea
+    id: report
+    attributes:
+      label: Diagnostic report
+      description: Paste the report and attach the log file
+    validations:
+      required: true

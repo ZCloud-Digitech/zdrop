@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Z Drop: AirDrop and Android sharing for Windows</title>
+<meta name="description" content="Send files between Windows, iPhone, Mac and Android. Free, open source, from Z Cloud Digitech.">
+<meta property="og:title" content="Z Drop: AirDrop and Android sharing for Windows">
+<meta property="og:description" content="Send files between Windows, iPhone, Mac and Android. Free and open source.">
+<meta property="og:url" content="https://zdrop.zclouddigitech.in/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://zdrop.zclouddigitech.in/share.jpg">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.png">
+<link rel="preload" href="fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Familjen Grotesk";src:url(fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+/* Black and steel. Only the files in the hero have colour. */
+:root{--black:#000;--white:#fff;--steel:#e4e6ea;--ink:#0a0a0b;--quiet:#54575e;--dim:#a9adb5;--edge:clamp(20px,4.4vw,72px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--black)}
+body{margin:0;background:var(--black);color:var(--white);font:400 1.0625rem/1.55 "Familjen Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;font-weight:500;letter-spacing:-.035em;line-height:1;margin:0;text-wrap:balance}
+p{margin:0}
+.btn{display:inline-block;background:var(--white);color:var(--black);text-decoration:none;font-weight:700;font-size:1.0625rem;padding:17px 30px;border-radius:999px;transition:background .15s,transform .15s}
+.btn:hover{background:#d3d6dc}
+.btn:active{transform:scale(.98)}
+
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+#mark{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .9s}
+.still{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:68% 50%;z-index:-2;transition:opacity .9s}
+.live #mark{opacity:1}
+.live .still{opacity:0}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px var(--edge)}
+header img{height:44px;width:auto;display:block}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-weight:500;padding:11px 0}
+nav a:hover{text-decoration:underline}
+.lead{margin-top:auto;padding:0 var(--edge) clamp(28px,5vh,56px);max-width:calc(45rem + 2*var(--edge))}
+h1{font-size:clamp(2.7rem,6.1vw,5.9rem)}
+@media(min-width:861px){h1{max-width:min(49vw,45rem)}}
+.lead p{margin:26px 0 30px;font-size:1.2rem;line-height:1.5;color:#cdd0d6;max-width:38ch}
+.lead small{display:block;margin-top:16px;font-size:.95rem;color:var(--dim)}
+
+.day{background:linear-gradient(#f3f4f6,var(--steel) 60%);color:var(--ink);border-radius:36px 36px 0 0}
+.day section{padding:clamp(72px,11vw,150px) var(--edge)}
+.day section+section{padding-top:0}
+h2{font-size:clamp(2.1rem,4.6vw,4.2rem);max-width:16ch}
+.watch{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,390px);align-items:center;gap:48px clamp(32px,7vw,120px)}
+.watch video{display:block;width:100%;max-width:390px;height:auto;aspect-ratio:9/16;border-radius:30px;background:var(--black);box-shadow:0 40px 90px rgba(20,24,32,.28)}
+.watch p{margin-top:24px;max-width:42ch;font-size:1.15rem}
+.watch small{display:block;margin-top:20px;font-size:.95rem;color:var(--quiet);max-width:46ch}
+.lang{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.lang button{font:700 1rem "Familjen Grotesk","Nirmala UI",system-ui,sans-serif;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid #8d9199;background:none;color:var(--ink);cursor:pointer}
+.lang button:hover{border-color:var(--ink)}
+.lang [aria-pressed=true]{background:var(--black);border-color:var(--black);color:var(--white)}
+.phones{margin-top:clamp(32px,5vw,64px);border-bottom:1px solid #b9bcc3}
+details{border-top:1px solid #b9bcc3}
+summary{display:flex;align-items:baseline;justify-content:space-between;gap:24px;padding:20px 0;cursor:pointer;list-style:none;font:500 clamp(1.45rem,3vw,2.5rem)/1.1 Outfit,system-ui,sans-serif;letter-spacing:-.03em;color:var(--quiet);transition:color .15s}
+summary::-webkit-details-marker{display:none}
+summary:hover,[open]>summary{color:var(--ink)}
+summary span{font:500 1.0625rem/1.4 "Familjen Grotesk",system-ui,sans-serif;letter-spacing:0;color:var(--quiet);text-align:right}
+details>div{padding:2px 0 34px;max-width:58ch;font-size:1.15rem}
+details p+p{margin-top:12px;color:var(--quiet)}
+.setup{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:48px clamp(32px,7vw,120px)}
+.setup .btn{background:var(--black);color:var(--white);margin-top:34px}
+.setup .btn:hover{background:#2a2b2f}
+ol{list-style:none;margin:0;padding:0;counter-reset:s}
+ol li{counter-increment:s;display:grid;grid-template-columns:3.2rem 1fr;padding:0 0 34px}
+ol li::before{content:counter(s);font:500 2.1rem/1 Outfit,system-ui,sans-serif;color:var(--quiet)}
+ol h3{font-size:1.5rem;line-height:1.15;letter-spacing:-.02em;margin-bottom:8px}
+ol p,.note{color:var(--quiet);max-width:52ch}
+.note{margin-top:4px;padding-left:3.2rem}
+.note+.note{margin-top:14px}
+
+.end{padding:clamp(80px,12vw,160px) var(--edge) 40px}
+.end h2{max-width:none}
+.end .about{margin-top:32px;max-width:60ch;font-size:1.15rem;color:#cdd0d6}
+.end .about+.about{margin-top:14px}
+.links{display:flex;flex-wrap:wrap;gap:2px 32px;margin:36px 0 clamp(60px,9vw,120px);padding:0;list-style:none;font-weight:500}
+.links a{display:inline-block;padding:11px 0}
+.legal{color:var(--dim);font-size:.92rem;max-width:92ch}
+.legal+.legal{margin-top:8px}
+
+@media(max-width:860px){
+  #mark,.still{height:62svh;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+  .still{object-position:72% 50%}
+  .hero{min-height:0}
+  .lead{padding-top:54svh;margin-top:0}
+  header{padding-top:18px;padding-bottom:18px;position:relative}
+  header+.lead{margin-top:-80px}
+  nav{gap:20px}nav .wide{display:none}
+  .lead p{margin:18px 0 24px;font-size:1.1rem}
+  .setup{grid-template-columns:minmax(0,1fr)}
+  .watch{grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px}
+  .day{border-radius:26px 26px 0 0}
+  summary{flex-direction:column;gap:6px}
+  summary span{text-align:left}
+}
+@media(max-width:640px){
+  .watch{grid-template-columns:minmax(0,1fr)}
+  .watch video{margin:0 auto}
+}
+/* Small phones, and phones held sideways. */
+@media(max-width:860px) and (max-height:640px){
+  #mark,.still{top:30px;height:46svh}
+  .lead{padding-top:38svh}
+  h1{font-size:2.3rem}
+}
+@media(max-width:960px) and (max-height:500px) and (orientation:landscape){
+  #mark,.still{top:0;height:100%;transform:translateX(25%);-webkit-mask-image:none;mask-image:none}
+  header+.lead{margin-top:auto}
+  .lead{padding-top:0;padding-bottom:22px;max-width:60%}
+  .lead p{margin:12px 0 16px}
+  .lead small{margin-top:10px}
+}
+/* Keeps lines from drifting apart on very wide screens. */
+@media(min-width:1700px){:root{--edge:max(72px,calc((100vw - 1560px)/2))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero" id="top">
+  <img class="still" src="mark.webp" alt="" width="1920" height="1080">
+  <canvas id="mark" role="img" aria-label="The Zdrop mark in polished steel, with files travelling along it in both directions"></canvas>
+  <header>
+    <a href="#top"><img src="wordmark.svg" alt="Z Drop" width="121" height="44"></a>
+    <nav aria-label="Main"><a class="wide" href="#video">Video</a><a class="wide" href="#phones">Your phone</a><a href="#install">Install</a></nav>
+  </header>
+  <div class="lead">
+    <h1>Drop files between your phone and your PC</h1>
+    <p>AirDrop and Android sharing, on Windows.<br>No cable and no cloud.</p>
+    <a class="btn" data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases/download/v3.8.12/zdrop-3.8.12-setup.exe">Download for Windows</a>
+    <small>Free and open source. Windows 10 (2004 or later) and Windows 11, 64-bit.</small>
+  </div>
+</div>
+
+<main class="day">
+  <section id="video" class="watch">
+    <div>
+      <h2>See it work in one minute</h2>
+      <p>Drop a file on a device, accept one from a phone, and find it again later.</p>
+      <div class="lang" role="group" aria-label="Video language">
+        <button type="button" data-video="demo-en.mp4" data-label="Z Drop product video, English voice with captions" aria-pressed="true">English voice</button>
+        <button type="button" lang="ta" data-video="demo-ta.mp4" data-label="Z Drop product video, Tamil text and music" aria-pressed="false">தமிழ் எழுத்து</button>
+      </div>
+      <small>The app screens are redrawn for the video. Music: Sascha Ende, <a href="https://ende.app/en">ende.app</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</small>
+    </div>
+    <video id="demo" src="demo-en.mp4" poster="demo.webp" width="720" height="1280" controls playsinline preload="none" aria-label="Z Drop product video, English voice with captions"></video>
+  </section>
+
+  <section id="phones">
+    <h2>Which phone do you have?</h2>
+    <div class="phones">
+      <details name="phone" open>
+        <summary>iPhone, iPad or Mac<span>AirDrop</span></summary>
+        <div><p>Your PC appears in Apple’s own AirDrop sheet. Nothing to install on the Apple device.</p><p>AirDrop needs a supported Wi-Fi card in your PC. Many Intel, MediaTek and Realtek cards work, but not all. <a href="https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/COMPATIBILITY.md">Check the card list</a> before you install.</p></div>
+      </details>
+      <details name="phone">
+        <summary>Pixel, Samsung and other Android<span>Quick Share</span></summary>
+        <div><p>Send with the Quick Share that is already on the phone.</p><p>Works over the Wi-Fi network you already use, with any Wi-Fi card. This is still experimental.</p></div>
+      </details>
+      <details name="phone">
+        <summary>Xiaomi or Redmi<span>Xiaomi Share</span></summary>
+        <div><p>Send with the sharing that is already on the phone.</p><p>Works over the Wi-Fi network you already use, with any Wi-Fi card. This is still experimental.</p></div>
+      </details>
+      <details name="phone">
+        <summary>OPPO, OnePlus or realme<span>OPPO Share</span></summary>
+        <div><p>Send with the sharing that is already on the phone.</p><p>Works over the Wi-Fi network you already use, with any Wi-Fi card. This is still experimental.</p></div>
+      </details>
+      <details name="phone">
+        <summary>Huawei or HarmonyOS<span>Huawei Share</span></summary>
+        <div><p>Send with the sharing that is already on the phone or tablet.</p><p>Works over the Wi-Fi network you already use, with any Wi-Fi card. This is still experimental.</p></div>
+      </details>
+      <details name="phone">
+        <summary>Anything else<span>LocalSend</span></summary>
+        <div><p>Install the free LocalSend app on the other phone or computer, and your PC shows up in it.</p><p>Works over the Wi-Fi network you already use, with any Wi-Fi card. This is still experimental.</p></div>
+      </details>
+    </div>
+  </section>
+
+  <section id="install" class="setup">
+    <div>
+      <h2>Ready in three steps</h2>
+      <a class="btn" data-setup href="https://github.com/ZCloud-Digitech/zdrop/releases/download/v3.8.12/zdrop-3.8.12-setup.exe">Download for Windows</a>
+    </div>
+    <div>
+      <ol>
+        <li><div><h3>Download the installer</h3><p>Its name ends in -setup.exe.</p></div></li>
+        <li><div><h3>Run it</h3><p>Approve the administrator prompt. AirDrop needs a driver, which setup installs for you. If your Wi-Fi card can’t do AirDrop, setup installs the other ways to share.</p></div></li>
+        <li><div><h3>Share from your phone</h3><p>Open Z Drop on the PC, then choose the PC in your phone’s share sheet. For an iPhone, iPad or Mac, turn on AirDrop in Z Drop first.</p></div></li>
+      </ol>
+      <p class="note">AirDrop uses your PC’s Wi-Fi card. Wi-Fi can disconnect while AirDrop runs, and it comes back afterwards. AirDrop stays off until you turn it on.</p>
+      <p class="note">Windows may warn that the publisher is unknown, because the installer isn’t code-signed yet. Only run a copy from this site or from the <a href="https://github.com/ZCloud-Digitech/zdrop/releases">Z Drop releases page</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="end">
+  <h2>Built by<br>Z&nbsp;Cloud Digitech</h2>
+  <p class="about">Z Drop is a modified version of <a href="https://github.com/zheznanohana/nekodrop">nekodrop</a> by zheznanohana and its contributors, who built the sharing engine and the Wi-Fi drivers.</p>
+  <p class="about">It is licensed under GPL-2.0, so you can read, change and share <a href="https://github.com/ZCloud-Digitech/zdrop/releases">the source code</a>, which comes with every release. See the <a href="https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/CREDITS.md">full credits</a>.</p>
+  <ul class="links">
+    <li><a href="https://www.instagram.com/zclouddigitech/">Instagram @zclouddigitech</a></li>
+    <li><a href="https://www.instagram.com/shameerverse.ai/">Instagram @shameerverse.ai</a></li>
+    <li><a href="https://github.com/ZCloud-Digitech/zdrop/blob/main/docs/PRIVACY.md">Privacy</a></li>
+    <li><a href="https://github.com/ZCloud-Digitech/zdrop/issues">Report a problem</a></li>
+  </ul>
+  <p class="legal">Z Drop is provided without warranty. It is not affiliated with or endorsed by Apple, Google, Microsoft, Huawei, Xiaomi, OPPO or any other company named here. AirDrop, iPhone, iPad and Mac are trademarks of Apple Inc.</p>
+</footer>
+<!-- data-cfasync keeps Cloudflare Rocket Loader from delaying the buttons. -->
+<script data-cfasync="false">
+// Each language is its own video. Picking one starts it.
+document.querySelectorAll("[data-video]").forEach(b => b.addEventListener("click", () => {
+  const v = document.querySelector("#demo");
+  document.querySelectorAll("[data-video]").forEach(o => o.setAttribute("aria-pressed", o === b));
+  v.src = b.dataset.video;
+  v.setAttribute("aria-label", b.dataset.label);
+  v.play().catch(() => {});
+}));
+// The download links in the page name one version; update them with each release.
+// This moves them to the newest installer when GitHub answers.
+fetch("https://api.github.com/repos/ZCloud-Digitech/zdrop/releases?per_page=5")
+  .then(r => r.ok ? r.json() : [])
+  .then(list => {
+    const setup = list.flatMap(r => r.assets).find(a => a.name.endsWith("-setup.exe"));
+    if (setup) document.querySelectorAll("[data-setup]").forEach(a => { a.href = setup.browser_download_url; });
+  })
+  .catch(() => {});
+</script>
+<script data-cfasync="false" type="module" src="mark.js"></script>
+</body>
+</html>

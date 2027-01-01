@@ -1,0 +1,402 @@
+<p align="center">
+  <img src="https://github.com/zheznanohana/nekodrop/blob/main/app/assets/nekodrop.png" width="128" alt="nekodrop">
+</p>
+
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../../app/assets/wordmark-dark.svg">
+    <img src="https://github.com/zheznanohana/nekodrop/blob/main/app/assets/wordmark.svg" width="320" alt="nekodrop">
+  </picture>
+</h1>
+
+<p align="center">
+  <b>用笔记本自带无线网卡在 Windows 上原生收发 AirDrop，Wi-Fi 照常上网；<br>同时打通OPPO 互传、小米互传、Google Quick Share、华为分享、LocalSend 与跨生态规则中继。</b><br>
+  不需要 USB 网卡，不需要关闭安全启动，不需要 Linux 虚拟机，也不需要 Mac。
+</p>
+
+<p align="center">
+  <a href="../../README.md">English</a> · <b>简体中文</b> · <a href="README.zh-Hant.md">繁體中文</a> · <a href="README.ja.md">日本語</a> · <a href="README.ko.md">한국어</a> · <a href="README.fr.md">Français</a> · <a href="README.es.md">Español</a> · <a href="README.ru.md">Русский</a> · <a href="README.uk.md">Українська</a>
+</p>
+
+<p align="center">
+  <a href="https://nekodrop.studiozhe.com/">官网</a> · <a href="../../../../releases/latest">下载</a> · <a href="../ARCHITECTURE.zh-CN.md">全景架构</a> · <a href="https://console.ironbee.ai/share/code-wiki/e2061877-794c-4ab0-85ae-35f0ce38e36e">Code Wiki</a> · <a href="../COMPATIBILITY.zh-CN.md">网卡兼容性</a> · <a href="#自助适配网卡">自助适配网卡</a> · <a href="../SPONSOR.zh-CN.md">硬件补贴计划</a> · <a href="../wiki/MCP.md">AI 助手 · MCP</a> · <a href="../../CHANGELOG.md">更新日志</a>
+</p>
+
+<p align="center">
+  <img alt="platform" src="../badges/platform.svg">
+  <img alt="speed" src="../badges/speed.zh-CN.svg">
+  <img alt="card" src="../badges/card.svg">
+  <br>
+  <img alt="protocols" src="../badges/protocols.zh-CN.svg">
+  <img alt="license" src="https://img.shields.io/badge/license-GPL--2.0-0d9488?style=flat&labelColor=18181b&logo=gnu&logoColor=white">
+  <br>
+  <a href="#交流群"><img alt="QQ群 1137780084" src="https://img.shields.io/badge/QQ%E7%BE%A4-1137780084-6366f1?style=flat&labelColor=18181b&logo=qq&logoColor=white"></a>
+  <a href="https://olud.ai/project/zheznanohana-nekodrop.html" target="_blank" rel="noopener noreferrer"><img alt="olud.ai" src="https://olud.ai/badge.php?tool=zheznanohana-nekodrop" height="20"></a>
+  <a href="#赞助"><img alt="赞助" src="https://img.shields.io/badge/%E8%B5%9E%E5%8A%A9-%E7%88%B1%E5%8F%91%E7%94%B5%20%7C%20Buy%20Me%20a%20Coffee-6366f1?style=flat&labelColor=18181b&logo=githubsponsors&logoColor=white"></a>
+  <a href="https://ironbee.ai/?utm_source=github&amp;utm_medium=badge&amp;utm_campaign=opensource&amp;utm_content=zheznanohana/nekodrop" target="_blank" rel="noopener noreferrer"><img alt="Sponsored by IronBee" src="https://console.ironbee.ai/badges/sponsored-by-ironbee.svg" height="20"></a>
+</p>
+
+<p align="center">
+  <a href="https://trendshift.io/repositories/374013?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-374013" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/374013/weekly?language=C%23&amp;theme=dark"/>
+      <img src="https://trendshift.io/api/badge/trendshift/repositories/374013/weekly?language=C%23" alt="zheznanohana%2Fnekodrop | Trendshift Weekly" width="250" height="55"/>
+    </picture>
+  </a>
+  <a href="https://trendshift.io/repositories/374013?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-374013" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://trendshift.io/api/badge/trendshift/repositories/374013/daily?language=C%23&amp;theme=dark"/>
+      <img src="https://trendshift.io/api/badge/trendshift/repositories/374013/daily?language=C%23" alt="zheznanohana%2Fnekodrop | Trendshift" width="250" height="55"/>
+    </picture>
+  </a>
+  <a href="https://upstar.dev/r/zheznanohana/nekodrop" target="_blank" rel="noopener noreferrer">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/zheznanohana/nekodrop/day/windows-dark.svg"/>
+      <img alt="Upstar: #1 Riser Of The Day in Windows, November 30, 2026" src="https://upstar.dev/badge/zheznanohana/nekodrop/day/windows.svg" width="250" height="55"/>
+    </picture>
+  </a>
+</p>
+
+> [!CAUTION]
+> **高危病毒/木马警告**：本项目**仅通过**本仓库的 [GitHub Releases](https://github.com/zheznanohana/nekodrop/releases) 与官方主页 **[nekodrop.studiozhe.com](https://nekodrop.studiozhe.com/)** 提供官方下载，**没有任何其他官网或第三方镜像**。搜索引擎中出现的 **`neko-drop.com` 是冒牌病毒/木马网站**（其分发的 67 MB `NekoDrop.v0.1.1.zip` 为恶意投毒包，并诱导绕过 SmartScreen 与授予管理员权限），**绝对不要下载或运行其中的任何文件**！
+>
+> **警惕 Issue 区投毒命令**：近期有人持续在 Issues 评论区伪装排障回复发送恶意投毒命令/脚本。虽然我们已部署 GitHub Action 自动查杀删除，但仍请各位保持警惕——**切勿复制运行 Issue 中陌生账号发出的不明命令或下载链接**！
+
+<p align="center">
+  <img src="../demo.gif" width="760" alt="实机拍摄：iPhone 与 Windows 11 用自带 Intel AX201 网卡双向收发原生 AirDrop，同时保持 Wi-Fi 在线">
+  <br>
+  <sub>实机拍摄：未装任何 App 的 iPhone ↔ Windows 11，自带 Intel AX201，全程 Wi-Fi 在线。</sub>
+</p>
+
+## v3.8.6 稳定版 · 从 3.7.4 升级
+
+修复「总是接受」可能被同名设备冒用的安全问题，建议更新。新增读屏和键盘操作，同时联网支持更多加密方式，MT7921 / MT7922 的恢复更稳妥，ARM64 电脑可以安装局域网互传。
+
+<details>
+<summary><strong>展开完整更新</strong> · 安全、界面、联网、网卡、安装</summary>
+
+**从 v3.7.4 升级**：包含 v3.8.0 到 v3.8.5 各预览版和本版的更新。
+
+#### 安全修复，建议所有人更新
+
+- AirDrop 的「总是接受」以前只看对方自报的名称和型号，别的设备改成同样的名字也能免询问传入。现在还会核对由 Apple 签发的 Apple ID 证书，名称、型号和 Apple ID 都一致才自动接收。已有的设备不用重新添加，它下次发来文件并通过核对时会自动补上。无法核对 Apple ID 的设备每次都会询问，也不再显示「总是接受」。
+- 自动接收选择「仅限联系人」时，同样要先通过这项核对。感谢私下报告此问题的用户。
+- 更新 ZIP、zbus 等依赖，每周自动检查已知漏洞。解压时，条目实际大小超出声明会立即停止（#865、#866、#867，感谢 @tomacco）。
+
+#### 界面与无障碍
+
+- 支持读屏软件：侧栏、附近设备、接收请求、传输进度、历史、设置和 Wi-Fi 列表都能读出，可以全程用键盘操作。收到文件请求时，焦点先落在「拒绝」。
+- 从托盘打开首页后，点击窗口外部即可收起（#817）。「设置 → 常规」新增「关闭首页时退出」，默认关闭（#842，感谢 @abdellatifmht）。
+- 标题栏关闭按钮悬停时显示主题背景（#870，感谢 @abdellatifmht）。
+- 传输停滞时不再显示旧速度，混合发送文件和文件夹时历史容量统计更准（#848，感谢 @charleszhang309）。
+
+#### 联网
+
+- 同时联网支持更多加密方式：WPA3-SAE H2E、GCMP、WAPI，以及从 Windows 沿用的企业网、WEP、WPA 和 TKIP 配置。需要网页登录的网络，可从 Wi-Fi 页打开登录页。[网络兼容表](https://github.com/zheznanohana/nekodrop/wiki/Modes-Concurrent-vs-On-Demand)。
+
+#### 网卡
+
+- **Intel AC 9560**（8086:A370）同时联网时，路由器不再限于 6、44、149 信道（#815，感谢 @LLuptak），兼容性评级升为 Platinum（#809，感谢 @tfytdyit）。
+- **MT7921 / MT7922**：改进初始化、切换信道时的重置和乱序接收。无法确认网卡已安全停止时，会暂停自动重启和驱动切换（#826、#835、#839，感谢 @YoungSx）。
+- 网卡停在 Code 10 时，重启服务后仍保留恢复状态，避免反复尝试。取消固定信道后恢复自动选频（#803、#829，感谢 @YoungSx）。
+
+#### 互传与文件
+
+- 调整 AirDrop 引擎和插件输出的读取方式，处理启动后闪退的反馈（#822，感谢 @nitori258）。
+- 自动接收选择「所有人」时，华为分享也会自动接收（#827，感谢 @xiaweiii）。
+- 修复 UTF-16 链接快捷方式无法识别、长网址快捷方式保存时丢失扩展名，以及名称带点的实况照片与视频编号不一致（#852、#853、#854，感谢 @charleszhang309）。
+
+#### 安装
+
+- Windows on ARM64 安装时自动改为仅局域网互传，不再卡在驱动步骤，设置页也不再显示「服务未运行」（#857、#858，感谢 @redreamality）。
+- 系统组件安装失败时，安装程序会提示错误并退出，不再显示安装成功（#845、#847）。
+
+#### AI 助手与插件
+
+- AI 助手可以操作设备与传输、剪贴板、历史、设置、网卡、插件和更新。打开「允许写入」后，授权有效期内不再逐次确认；只读模式不提供设备名称、剪贴板内容和历史路径。发送前会检查文件，遇到文件夹时提示先打包成 ZIP（#830，感谢 @YoungSx）。
+- 插件页面可用 `ariaLabel` 为按钮、开关和输入框指定读屏名称。
+
+[查看从 v3.7.4 到 v3.8.6 的全部提交](https://github.com/zheznanohana/nekodrop/compare/v3.7.4...v3.8.6) · [v3.7.4 及更早版本的说明](../../CHANGELOG.md)
+
+[![如何反馈 Bug · NekoDrop](../screenshots/feedback-guide-zh.png)](../screenshots/feedback-window-zh.png)
+
+</details>
+
+## 一个软件，打通六种互传协议
+
+| 生态 / 协议 | 对端设备 | 是否免装 App | 说明 |
+|---|---|---|---|
+| **Apple AirDrop**（原生 AWDL） | iPhone · iPad · Mac | ✅ 原生免装 | 直接出现在苹果隔空投送列表，实测最高 **74.6 MB/s**；支持「仅限联系人」（Apple ID / 导入 Mac 证书）与 iOS / iPadOS 26.x |
+| **OPPO 互传**（实验性） | OPPO · 一加 · 真我 | ✅ 原生免装 | 同局域网 Wi-Fi 下 BLE 雷达自动发现、双向高速收发，内置隐私脱敏 BLE 诊断扫描器（默认关闭，可在设置开启） |
+| **小米互传**（澎湃 OS / MIUI，实验性） | 小米 · Redmi（澎湃 OS / MIUI） | ✅ 手机自带 | 首次在 nekodrop 扫码登录小米账号一次，或在互传模式中选择「所有人（免登录）」；之后同局域网内通过原生 Lyra / mDNS 双向收发，无需逐次扫码、ADB 或小米电脑管家；已实机验证 Xiaomi 12S Ultra / 17 Pro Max 双向互传，旧设备保留扫码接收回退 |
+| **Google Quick Share**（实验性） | Pixel · 三星 · 其他内置快速分享的 Android | ✅ 原生免装 | 同局域网双向收发，接收前核对两端验证码；手机端接收范围需设为「所有人」，暂不支持 Wi-Fi Direct 与联系人模式（默认关闭，欢迎在 [#128](../../../../issues/128) 反馈机型） |
+| **华为分享 Huawei Share**（实验性） | 华为 · 鸿蒙手机和平板 | ✅ 原生免装 | 同局域网双向收发，首次传输需手机选「所有人可见」；基于 [anDrop](https://github.com/TakeruF/androp) 的华为分享实现（GPL-3.0），尚未在 Windows 上用华为设备实机验证（默认关闭） |
+| **LocalSend**（v2，实验性） | Android · iOS · macOS · Windows · Linux | 需对端安装 LocalSend | 同局域网全平台兜底，支持双向 TLS 客户端证书，与 AirDrop 共用同一套雷达与发送界面（默认关闭） |
+| **跨生态规则中继**（可视化流向图） | AirDrop ⇄ OPPO 互传 ⇄ LocalSend 任意组合 | — | 将 Windows 电脑作为本地零配置桥接中转站：按设备配置单向/双向转发规则，仅规则内来源自动接收并无缝转发（Quick Share 与华为分享暂不参与中继） |
+
+> [!WARNING]
+> **Apple C 系列基带设备兼容性**：不少用户反馈，NekoDrop 在部分搭载 Apple C 系列基带的设备上表现不稳定。目前原因尚不明确，也无法确认是否与基带本身有关。
+
+## 全新 Rust + GPUI 原生前端（v3.4.0 稳定版）
+
+从 `v3.3.0` 起，nekodrop **告别了旧版 C# WPF 与 .NET 运行时**，整套桌面前端用 **Rust + GPUI** 从零重写：
+
+- **纯原生 GPU 渲染，零 .NET、零 WebView2**：不再拖着浏览器内核或 .NET 运行时跑，界面、核心协议栈与系统服务全链路 Rust 化，冷启更快、常驻更轻。
+- **安装包暴瘦 75%（~78 MB → 19 MB）**：多个协议引擎与后台服务合并为单一 `nekodrop-engine.exe`；安装包不再全量打包各厂商固件，首次安装仅按本机网卡精准下载所需固件并校验 SHA-256。
+- **Windows Fluent 质感 & 一体化侧栏交互**：原生支持 **Mica / Mica Alt / Acrylic** 磨砂与云母背景（尊重系统透明与高对比度设置），支持跟随系统 / 深色 / 浅色一键切换、卡片圆角实时调节与自定义主题包；首页与设置合二为一，侧栏展开时自动靠边避让任务栏，带非线性过渡动效，并提供雷达 / 列表 / 网格与「完全模仿访达」视图。
+- **富媒体系统通知**：接收图片直接出图、视频自动提取封面，B 站（含 `b23.tv`）与 YouTube 链接自动抓取标题与封面，在通知栏内即可一键接受、拒绝、打开或复制。
+
+> 当前稳定版为 **v3.8.6**。直接覆盖安装即可保留设置、账号、历史记录和插件。旧版 WPF 客户端仍可从 [v3.2.0](https://github.com/zheznanohana/nekodrop/releases/tag/v3.2.0) 下载。
+
+## [竞速榜](https://nekodrop.studiozhe.com/race/)
+
+在插件商店单独安装「竞速」，选择保存位置并生成 1 GB 文件。选择已启用的协议和传输方向，回主页跑一次。成绩先留在本机，可保存 PNG 或选择上传，调优配置单独勾选。
+
+## AI 助手 · MCP（[v3.5.0 稳定版](https://github.com/zheznanohana/nekodrop/releases/tag/v3.5.0)）
+
+新安装默认勾选 **AI 助手 (MCP)**，首次启动以只读模式开启。点击侧栏闪电图标，把配置提示词复制给客户端。可以直接问：“iPhone 搜不到电脑，帮我看看卡在哪一步？”
+
+- **诊断与修复**：查询服务日志分类和收发历史，从协议、网卡和传输事件查起，结合离线 Wiki 和仓库技能排查。读写分开授权。
+- **测试与调优**：两台电脑双端对测，或用手机实测；比较网卡参数变化前后的速度，试验结束自动恢复。
+- **调优配置**：按 KiB 试调七条传输路径的缓冲区，导出、导入或还原 `.nekotune`。通过商店或本地文件安装 [网卡实验包](../wiki/Experiments.md)，为匹配的网卡添加实验开关。
+- **反馈与协作**：先分析卡在哪一步，生成带系统、驱动和协议原始字段的 Markdown 排障报告。可把报告发到 QQ 用户群；使用 GitHub 时，助手会查重并起草补充评论、问题反馈、网卡适配申请或修复 PR。
+
+[![nekodrop AI 助手 · MCP 闭环架构：22 个本地原子工具将静态排障文档转化为感知诊断、对照调优与自动回滚闭环](../wiki/mcp-architecture.zh-CN.svg)](../wiki/MCP.md)
+
+[连接 Codex、客户端配置、工具和测试流程 →](../wiki/MCP.md)
+
+## 核心亮点
+
+- **最高 74.6 MB/s 极速直连**：v3 原生 Rust AirDrop 引擎实测 846 MB 文件跑出 **74.6 MB/s**（较旧引擎快约 30%）；Intel AX201 双向 53 MB/s 且 0 丢包，MediaTek MT7922 飙至 **~48 MB/s**，Intel BE200（Wi-Fi 7）跨信道并发接收 25.8 MB/s、A-MPDU 发送达 **32 MB/s**（[实测数据](#速度)）。
+- **单卡同时上网 + 纯用户态零门槛**：Intel 与 MediaTek（MT7902 / MT7925 / MT7922 / MT7920）支持**并发模式**，一张网卡同时连 Wi-Fi 上网与收发 AirDrop（默认沿用原网卡 MAC 地址，DHCP 与 MAC 过滤照常生效）。基于 UMDF 寄存器代理与 5 套用户态 C / C++ 无线电后端，**无需关闭 Secure Boot、无需开启 Windows 测试签名模式**，异常可一键退回 Windows 原厂 Wi-Fi。
+- **顺手到像系统自带**：Windows 11 资源管理器一级右键「**用 nekodrop 发送**」、屏幕边缘悬浮拖放窗（拖文件 / 网页链接 / 网页图片发给单台或多台设备）、`Ctrl+V` 直接粘贴文件 / 截图 / 文字发送、默认发送设备、Windows 共享面板，以及按文件类型自动归类收件。
+- **模块化插件商店 + AppContainer 沙箱**：AirDrop 之外的协议全部模块化按需启停；支持 [官方插件商店](https://github.com/zheznanohana/nekodrop-store)（ECDSA P-256 目录验签）与 `ui-bar` / `ui-menu` 前端扩展，第三方模块独立运行在 Windows **AppContainer 沙箱**中；界面内置 **9 种语言**即时切换。
+- **高阶实验开关与省心运维**：Intel 并发模式可选开启 **Wi-Fi 6 (HE) 上网** 与 **数据面加速**（多线程下行实测 156–200 Mbps）；内置稳定版 / 预览版双通道自动更新（支持 GitHub 镜像与 SHA-256 校验）与服务看门狗，高风险实验特性全部默认关闭。
+
+## 当前架构
+
+`v3.3+` 已完成**「Rust + GPUI 客户端 → 统一 Rust 协议引擎与服务 → C / C++ 用户态无线电」**的全链路收束：
+
+| 层级 | 组件 | 说明 |
+|---|---|---|
+| **桌面前端** | `nekodrop.exe`（Rust + GPUI） | GPU 加速渲染、Fluent 材质、雷达 / 列表 / 网格 / 访达视图、托盘与富通知 |
+| **统一引擎与服务** | `nekodrop-engine.exe`（Rust） | 单一原生二进制按需承载 AirDrop、OPPO / 小米互传、Quick Share、LocalSend 与 `NekoDropService` |
+| **独立隔离进程** | `nekodrop-huaweishare.exe` · `nekodrop-plugin-host.exe` | 华为分享因 GPL-3.0 许可独立编译；第三方插件运行在 Windows AppContainer 沙箱内 |
+| **用户态无线电层** | 5 套 C / C++ 后端 + UMDF 代理 / WinUSB | 覆盖 Intel / MediaTek / Realtek（含 Wi-Fi 7 与 USB 网卡），固件首次安装按卡拉取 |
+
+<sub>注：`app/` 下的 C# WPF 客户端仅为 `v3.2.x` 及更早版本保留参考，不再随新版安装包发布。</sub>
+
+[![nekodrop 当前架构：Rust + GPUI 客户端、统一 Rust 协议引擎、Rust 系统服务与五个 C / C++ 用户态无线电后端](../architecture.zh-CN.svg)](../ARCHITECTURE.zh-CN.md)
+
+[全景架构](../ARCHITECTURE.zh-CN.md) · [工作原理](../HOW-IT-WORKS.zh-CN.md)
+
+## 速度
+
+**v3 原生 Rust AirDrop 引擎**（`v3.0.0+`）：同一个 846 MB 文件、同一台 iPhone，旧引擎 57.3 MB/s，v3 实测 **74.6 MB/s**（快约 30%，另一次 68.8 MB/s）。
+
+| 网卡 / 场景 | 实测速度 | 备注 |
+|---|---|---|
+| **Intel AX201**（HE80 + MTU 1500） | 发 **53.00 MB/s** · 收 **53.28 MB/s** | 846 MB 约 16 秒传完，Block Ack 99.85%，0 丢包 |
+| **Intel AX211**（A-MPDU 修复后） | 发 **20–58 MB/s** | 社区实测（修复前 0.3–4 MB/s，见 [#133](https://github.com/zheznanohana/nekodrop/pull/133)） |
+| **MediaTek MT7922 / RZ616** | **~48 MB/s** | INFRA_AP HE80 + 256-token TX_FREE + A-MSDU（[#387](https://github.com/zheznanohana/nekodrop/pull/387)） |
+| **Realtek RTL8852BE**（按需） | 双向 **32–40 MB/s** | 单机实测（[#350](https://github.com/zheznanohana/nekodrop/pull/350)） |
+| **Intel BE200**（Wi-Fi 7） | 发 **~32 MB/s** · 跨信道并发收 **25.8 MB/s** | 并发全程 Wi-Fi 不掉线（[#439](https://github.com/zheznanohana/nekodrop/pull/439)、[#528](https://github.com/zheznanohana/nekodrop/pull/528)） |
+| **Realtek RTL8922AE**（Wi-Fi 7，按需） | **22–33 MB/s** | Block Ack 提速后（[#256](https://github.com/zheznanohana/nekodrop/pull/256)） |
+| **Intel BE211**（Wi-Fi 7，Panther Lake） | 发峰值 **24.6 MB/s** · 收 **23.8 MB/s** | 持续发送 18 MB/s+（[#477](https://github.com/zheznanohana/nekodrop/pull/477)） |
+| **Realtek RTL8852CE** / **MT7902** | **~24.5 MB/s** / **~15 MB/s** | RTL8852CE 按需；MT7902 双向 A-MPDU 接收 |
+| **Intel 并发模式 Wi-Fi 下行** | **156–200 Mbps** | 开启数据面加速（64 槽位 RX BA 重排 + 双异步 TAP） |
+
+测试方法见 [docs/TESTING.md](../TESTING.md)。
+
+## 支持的无线网卡
+
+无需购买外置 USB 网卡，直接使用笔记本/主板自带 PCIe / CNVi 无线网卡。各型号按实机验证与实测表现分为五档等级：
+
+| 等级 | 判定标准 |
+|---|---|
+| <img src="../badges/tier-diamond.png" alt="Diamond" height="24"> | 同时连 Wi-Fi（并发）+ 双向 AirDrop 稳定，且实测**收、发均达到 20 MB/s+**（附实测记录） |
+| <img src="../badges/tier-platinum.png" alt="Platinum" height="24"> | 同时连 Wi-Fi（并发）+ 双向 AirDrop 稳定可用，且能正常归还 Windows Wi-Fi |
+| <img src="../badges/tier-gold.png" alt="Gold" height="24"> | 按需模式下双向 AirDrop 稳定可用，且能正常归还 Windows Wi-Fi |
+| <img src="../badges/tier-silver.png" alt="Silver" height="24"> | 真机已跑通双向 AirDrop，但仍有明显已知限制或仅单机初步验证 |
+| <img src="../badges/tier-bronze.png" alt="Bronze" height="24"> | 驱动已内置并编译通过，或仅完成固件 / DMA 验证，尚未与苹果设备实测双向互传 |
+| <img src="../badges/tier-unsupported.png" alt="Unsupported" height="24"> | 无上游固件或无开源用户态驱动路径 |
+
+<!-- cards:begin -->
+| 厂商 | 后端 | 型号 | 联网模式 | 支持等级 |
+|---|---|---|---|---|
+| **Intel** | `iwxradio` | AX201 · Qu/QuZ<br><sub>8086:02F0 8086:06F0 8086:34F0 8086:3DF0 8086:4DF0 8086:43F0 8086:A0F0</sub> | 同时 / 按需 | <img src="../badges/tier-diamond.png" alt="Diamond" height="24"><br><sub>常见 CNVi 版本，勿与 SoF/HR2 混用。</sub> |
+| **Intel** | `iwxradio` | AX200<br><sub>8086:2723</sub> | 同时 / 按需 | <img src="../badges/tier-diamond.png" alt="Diamond" height="24"><br><sub>竞速榜同时模式双向均速均超过 20 MB/s。 TX / RX: 37.82 / 38.99 MB/s [#1](https://github.com/zheznanohana/nekodrop/issues/1) [#4](https://github.com/zheznanohana/nekodrop/issues/4)</sub> |
+| **Intel** | `iwxradio` | AX210<br><sub>8086:2725</sub> | 同时 / 按需 | <img src="../badges/tier-platinum.png" alt="Platinum" height="24"><br><sub>竞速榜合并 AX210 / AX211 / AX411，未单独归分。 [#14](https://github.com/zheznanohana/nekodrop/issues/14) [#18](https://github.com/zheznanohana/nekodrop/issues/18)</sub> |
+| **Intel** | `iwxradio` | AX211 · So<br><sub>8086:7AF0 8086:7A70 8086:51F0 8086:51F1 8086:54F0 8086:7F70</sub> | 同时 / 按需 | <img src="../badges/tier-diamond.png" alt="Diamond" height="24"><br><sub>普通 GF 射频；需核对子系统和射频。 [#9](https://github.com/zheznanohana/nekodrop/issues/9) [#133](https://github.com/zheznanohana/nekodrop/issues/133)</sub> |
+| **Intel** | `iwxradio` | AX411 / Killer AX1690 · So<br><sub>8086:7AF0 8086:7A70 8086:51F0 8086:51F1 8086:54F0 8086:7F70</sub> | 同时 / 按需 | <img src="../badges/tier-platinum.png" alt="Platinum" height="24"><br><sub>GF4 射频，勿按系列合并成绩升级。 [#7](https://github.com/zheznanohana/nekodrop/issues/7)</sub> |
+| **Intel** | `iwxradio` | AX203 / AX211 · Arrow Lake<br><sub>8086:7740</sub> | 同时 / 按需 | <img src="../badges/tier-platinum.png" alt="Platinum" height="24"><br><sub>HR / GF；FM 子系统见 BE201。 [#30](https://github.com/zheznanohana/nekodrop/issues/30)</sub> |
+| **Intel** | `iwxradio` | AC 9560 / 9462 · Qu/QuZ<br><sub>8086:02F0 8086:06F0 8086:34F0 8086:3DF0 8086:4DF0 8086:43F0 8086:A0F0</sub> | 同时 / 按需 | <img src="../badges/tier-platinum.png" alt="Platinum" height="24"><br><sub>仅对应受支持的 CNVi 平台，不含 A370 和 9DF0。</sub> |
+| **Intel** | `iwxradio` | AX201 · SoF/HR2<br><sub>8086:7AF0 8086:7A70 · 00748086</sub> | 同时 / 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>仅 00748086。44 / 149 信道限宽；竞速榜缺接收。 TX / RX: 54.86 / — MB/s</sub> |
+| **Intel** | `iwxradio` | AX211 · Ma<br><sub>8086:7E40</sub> | 同时 / 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>异信道速度需复测；#551、#552 尚未合入。 [#246](https://github.com/zheznanohana/nekodrop/issues/246) [#549](https://github.com/zheznanohana/nekodrop/issues/549) [#551](https://github.com/zheznanohana/nekodrop/issues/551) [#552](https://github.com/zheznanohana/nekodrop/issues/552)</sub> |
+| **Intel** | `iwxradio` | AX211 · Bz / GF<br><sub>8086:A840 · 00908086 00948086 00988086 009C8086</sub> | 同时 / 按需 | <img src="../badges/tier-bronze.png" alt="Bronze" height="24"><br><sub>已内置，需补充该变体双向实机记录。 [#383](https://github.com/zheznanohana/nekodrop/issues/383)</sub> |
+| **Intel** | `iwxradio` | AX211 · Panther Lake GF<br><sub>8086:E440 · 00948086</sub> | 同时 / 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>仅 GF 子系统；已有单机双向实测。 [#428](https://github.com/zheznanohana/nekodrop/issues/428)</sub> |
+| **Intel** | `iwxradio` | BE200<br><sub>8086:272B</sub> | 同时 / 按需 🧪 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>并发已启用，需复测跨信道与启动恢复。 [#438](https://github.com/zheznanohana/nekodrop/issues/438) [#439](https://github.com/zheznanohana/nekodrop/issues/439) [#528](https://github.com/zheznanohana/nekodrop/issues/528) [#617](https://github.com/zheznanohana/nekodrop/issues/617)</sub> |
+| **Intel** | `iwxradio` | BE201 · FM<br><sub>8086:A840 8086:7740</sub> | 同时 / 按需 🧪 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>A840 排除 AX211；7740 仅 00E0 / 00E4 / 00E8 / 00EC（8086）。 [#540](https://github.com/zheznanohana/nekodrop/issues/540) [#656](https://github.com/zheznanohana/nekodrop/issues/656)</sub> |
+| **Intel** | `iwxradio` | BE211 · Panther Lake WH<br><sub>8086:E440</sub> | 同时 / 按需 🧪 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>不含 00948086。并发已合入，长时间稳定性待复测。 TX / RX: 14.85 / 6.02 MB/s [#477](https://github.com/zheznanohana/nekodrop/issues/477) [#558](https://github.com/zheznanohana/nekodrop/issues/558) [#572](https://github.com/zheznanohana/nekodrop/issues/572)</sub> |
+| **MediaTek** | `mtkradio` | MT7922 / AMD RZ616<br><sub>14C3:7922 14C3:0616 0B48:7922</sub> | 同时 / 按需 (5 GHz) | <img src="../badges/tier-diamond.png" alt="Diamond" height="24"><br><sub>部分系统报告归还异常，测试前备好原厂驱动。 [#387](https://github.com/zheznanohana/nekodrop/issues/387) [#529](https://github.com/zheznanohana/nekodrop/issues/529) [#620](https://github.com/zheznanohana/nekodrop/issues/620)</sub> |
+| **MediaTek** | `mtradio` | MT7925 / AMD RZ717<br><sub>14C3:7925 14C3:0717</sub> | 同时 / 按需 (5 GHz) | <img src="../badges/tier-diamond.png" alt="Diamond" height="24"><br><sub>本次竞速来自 MT7925；钻石沿用历史实测，#547 尚未合入。 TX / RX: 40.25 / 14.85 MB/s [#547](https://github.com/zheznanohana/nekodrop/issues/547)</sub> |
+| **MediaTek** | `mtradio` | MT7902<br><sub>14C3:7902</sub> | 同时 / 按需 (5 GHz) | <img src="../badges/tier-platinum.png" alt="Platinum" height="24"><br><sub>并发仅限 5 GHz。 [#34](https://github.com/zheznanohana/nekodrop/issues/34) [#47](https://github.com/zheznanohana/nekodrop/issues/47)</sub> |
+| **MediaTek** | `mtkradio` | MT7920<br><sub>14C3:7920</sub> | 同时 / 按需 (5 GHz) | <img src="../badges/tier-platinum.png" alt="Platinum" height="24"><br><sub>两台 Acer Nitro 双向实测，另有 5 GHz 并发与驱动归还记录。 [#490](https://github.com/zheznanohana/nekodrop/issues/490) [#505](https://github.com/zheznanohana/nekodrop/issues/505)</sub> |
+| **MediaTek** | `mtkradio` | MT7921<br><sub>14C3:7961 · SUBSYS_46801A3B&REV_00</sub> | 同时 / 按需 (5 GHz) | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>仅此板型和修订号。路由器 161、AirDrop 149 实测双向收发。睡眠恢复和长时间负载待验证。 [#537](https://github.com/zheznanohana/nekodrop/issues/537) [#644](https://github.com/zheznanohana/nekodrop/issues/644)</sub> |
+| **MediaTek** | `mtkradio` | MT7921 / AMD RZ608<br><sub>14C3:7961 14C3:0608</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>其他 MT7921 板型及 RZ608。7961 实测发 41 / 收 49 MB/s。 [#623](https://github.com/zheznanohana/nekodrop/issues/623) [#643](https://github.com/zheznanohana/nekodrop/issues/643) [#644](https://github.com/zheznanohana/nekodrop/issues/644)</sub> |
+| **MediaTek** | `mtradio` | MT7927 / AMD RZ738<br><sub>14C3:7927 14C3:6639 14C3:0738</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>实验性，单机双向。</sub> |
+| **Realtek** | `devourer` | RTL8852CE<br><sub>10EC:C852</sub> | 按需 | <img src="../badges/tier-gold.png" alt="Gold" height="24"><br><sub>按需双向实测。</sub> |
+| **Realtek** | `rtw89radio` | RTL8922AE<br><sub>10EC:8922</sub> | 按需 | <img src="../badges/tier-gold.png" alt="Gold" height="24"><br><sub>双向 22–33 MB/s；不含 892B。 [#256](https://github.com/zheznanohana/nekodrop/issues/256)</sub> |
+| **Realtek** | `rtw89radio` | RTL8922AE-VS<br><sub>10EC:892B</sub> | 按需 | <img src="../badges/tier-bronze.png" alt="Bronze" height="24"><br><sub>独立硬件 ID，待补双向与还卡实测。 [#533](https://github.com/zheznanohana/nekodrop/issues/533) [#534](https://github.com/zheznanohana/nekodrop/issues/534)</sub> |
+| **Realtek** | `devourer` | RTL8852BE<br><sub>10EC:B852</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>B852 单机双向 32–40 MB/s；B85B 待复核。</sub> |
+| **Realtek** | `devourer` | RTL8852BE · B85B<br><sub>10EC:B85B</sub> | 按需 | <img src="../badges/tier-bronze.png" alt="Bronze" height="24"><br><sub>已内置，需独立验证 B85B。</sub> |
+| **Realtek** | `devourer` | RTL8822CE<br><sub>10EC:C822</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>单机双向，仍需更多样本。</sub> |
+| **Realtek** | `devourer` | RTL8821CE<br><sub>10EC:C821</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>Mac 双向已验证，3.5.0 正式版复测通过。 [#565](https://github.com/zheznanohana/nekodrop/issues/565)</sub> |
+| **Realtek** | `devourer` | RTL8832CU / RTL8852CU · USB<br><sub>2357:0150</sub> | 按需 · USB | <img src="../badges/tier-gold.png" alt="Gold" height="24"><br><sub>TP-Link，200 MB 双向实测。 [#531](https://github.com/zheznanohana/nekodrop/issues/531)</sub> |
+| **Realtek** | `devourer` | MSI GUAXE54 · RTL8852CU · USB<br><sub>0DB0:991D</sub> | 按需 · USB | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>实验性，仅按需。修改版 3.8.2 在信道 6 双向实测。信道 149 发现不稳定，另一次测试成功接收并自动归还网卡。 [#840](https://github.com/zheznanohana/nekodrop/issues/840)</sub> |
+| **Realtek** | `devourer` | RTL8821CU · USB<br><sub>0BDA:C820 · MI_02</sub> | 按需 · USB | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>仅 MI_02；须禁用内置 MI_00 蓝牙，并搭配支持 BLE 外设角色的外置蓝牙。 [#525](https://github.com/zheznanohana/nekodrop/issues/525) [#599](https://github.com/zheznanohana/nekodrop/issues/599)</sub> |
+| **Realtek** | `devourer` | RTL8851BU · USB<br><sub>0BDA:B851 · MI_02</sub> | 按需 · USB | <img src="../badges/tier-gold.png" alt="Gold" height="24"><br><sub>仅按需。双向 1 GB AirDrop 实测（PC→iPhone 4.6 MiB/s，iPhone→PC 7.5 MiB/s），内置蓝牙照常可用；2026-12-27 在 v3.7.2 正式版上 3 次空闲归还均自动连回原来的 Wi-Fi（16.2–22.2s），未连 Wi‑Fi 时不自动重连为设计。参数调优已无可测收益；旧记的约 5 分钟等待来自测试在 handback 窗口内调 netsh，service 约 2s 完成，测试已修且不影响正常使用。详见 RTL8851BU.md。 [#775](https://github.com/zheznanohana/nekodrop/issues/775) [#779](https://github.com/zheznanohana/nekodrop/issues/779)</sub> |
+| **Realtek** | `devourer` | RTL8811CU · USB<br><sub>0BDA:C811</sub> | 按需 · USB | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>单 Wi-Fi 接口，已有照片双向实测；大文件待测。 [#614](https://github.com/zheznanohana/nekodrop/issues/614)</sub> |
+| **UGREEN** | `aicradio` | AIC8800DC · USB<br><sub>A69C:88DE</sub> | 按需 · USB | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>实验性（Stage 3），仅 2.4 GHz 信道 6 / 20 MHz 单流；单机实测 iPhone 双向 AirDrop（约 0.1–0.2 MB/s）与自动归还 aicusbwifi。大文件调优与休眠恢复待测。</sub> |
+| **Intel** | `iwmradio` | AC 9560 · Jefferson Peak<br><sub>8086:A370</sub> | 同时 / 按需 🧪 | <img src="../badges/tier-platinum.png" alt="Platinum" height="24"><br><sub>仅 A370。v3.7.3 在路由器 149 信道并发模式下，同一 1.28 GB 文件双向实测通过（iPad→PC 34.8 MiB/s，PC→iPad 21.8 MiB/s），期间 Wi‑Fi 保持连接（ping 12–13 ms）；切回 Windows 后约 21 秒恢复 Wi‑Fi 并联网（按需模式空闲 90 秒交还约 15 秒重连）。v3.8.1 预览版新增跨信道并发，实测路由器 40、AirDrop 44，628 MB 文件双向传输通过。 [#653](https://github.com/zheznanohana/nekodrop/issues/653) [#659](https://github.com/zheznanohana/nekodrop/issues/659) [#799](https://github.com/zheznanohana/nekodrop/issues/799) [#809](https://github.com/zheznanohana/nekodrop/issues/809) [#815](https://github.com/zheznanohana/nekodrop/issues/815)</sub> |
+| **Intel** | `iwmradio` | AC 9260 · Thunder Peak<br><sub>8086:2526</sub> | 按需 | <img src="../badges/tier-bronze.png" alt="Bronze" height="24"><br><sub>实验性按需，与 9560（A370）共用后端，使用官方 9260 固件。 [#777](https://github.com/zheznanohana/nekodrop/issues/777)</sub> |
+| **Intel** | `iwmradio` | AC 8265 · 8000 family<br><sub>8086:24FD</sub> | 按需 🧪 | <img src="../badges/tier-bronze.png" alt="Bronze" height="24"><br><sub>已接入 8000 系列 API 36 后端和固件；尚未在 8265 实机验证启动、双向传输或还卡。</sub> |
+| **Qualcomm** | `qcaradio` | WCN7850 · FastConnect 7800<br><sub>17CB:1107 · E0F7105B</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>仅自动接管已验证的 E0F7105B（BDF：bus=pci,vendor=17cb,device=1107,subsystem-vendor=105b,subsystem-device=e0f7,qmi-chip-id=2,qmi-board-id=255）；单机双向实测（收 23.1 / 发 30.8 MiB/s）及 qcwlan 归还。 [#670](https://github.com/zheznanohana/nekodrop/issues/670)</sub> |
+| **Qualcomm** | `qcaradio` | WCN7850 · FastConnect 7800<br><sub>17CB:1107 · 80001EAC</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>单机实测：iPhone 双向小文件（信道 44）及 qcwlan 归还；大文件与长时间运行待测。 [#743](https://github.com/zheznanohana/nekodrop/issues/743)</sub> |
+| **Qualcomm** | `qcaradio` | WCN7850 · FastConnect 7800<br><sub>17CB:1107 · E0E617AA</sub> | 按需 | <img src="../badges/tier-silver.png" alt="Silver" height="24"><br><sub>单机实测（Lenovo ThinkPad T14s Gen 6 / NCM825）：iPhone 双向传文件（信道 149，收 7.13 MB ~5.5 MiB/s、发 5.0 MiB 11.0 MiB/s）及 qcwlan 归还；大文件、信道 44 与休眠恢复待测。</sub> |
+
+**[网卡等级与实测依据 ↗](https://nekodrop.studiozhe.com/cards/?lang=zh-CN)** · 已适配 / 适配中 / 暂未适配 · 2026-12-26
+
+TX / RX 为竞速榜 AirDrop 同时模式各方向最高累计均速，非峰值；— 表示暂无记录。合并型号不拆分。 [Race](https://nekodrop.studiozhe.com/race/) · [Card Lab](../CARD-LAB.md)
+<!-- cards:end -->
+
+> **USB 网卡（实验性）**：Realtek RTL8832CU（USB，`2357:0150`）经 WinUSB 绑定后由 `nekodrop-radio-rtl.exe --usb 2357:0150` 驱动，仅按需接管：绑定与接管需管理员权限，AirDrop 期间该卡不上网，传完交还 Realtek / TP-Link 原厂驱动；断电重插后若停在驱动光盘模式，取卡时自动切回网卡模式。已与 iPhone 实测双向 AirDrop（PC→iPhone 峰值约 7.6 MB/s、iPhone→PC 约 20 MB/s），按需双向稳定、传完正常交还 Wi-Fi，定 Gold。另有 **Realtek RTL8821CU（USB，`0BDA:C820`）**，见下方注意。
+
+> **RTL8821CU 注意**：使用前**必须禁用内置 `MI_00` 蓝牙**，并搭配**支持 LE 外设角色的外置 BLE 适配器**。启用 Realtek 蓝牙驱动后 radio 会停在 `polling FW boot`，且内置蓝牙不支持 LE 外设角色；否则可能“装得上但扫不到设备”。仅按需接管（5 GHz 40 MHz HT MCS7/40、2.4 GHz 20 MHz），实测约 1.5–2.9 MB/s，仍为实验性。
+
+> **晋级与降级**：任一型号在提交对应标准的真机诊断报告与测速记录后即可晋级（Bronze → Silver → Gold → Platinum → Diamond）；若出现严重回归且长期无人维护，将降回对应等级。
+> 未列出的无线网卡暂不支持 AWDL。完整 PCI ID、固件版本与适配新网卡指南见 **[网卡兼容性](../COMPATIBILITY.zh-CN.md)** · **[网卡状态与适配新网卡](../CARDS.zh-CN.md)**。
+
+## 自助适配网卡
+
+如果你的网卡不在兼容列表里，可以用仓库自带的 [**`add-wifi-card` 技能**](https://github.com/zheznanohana/nekodrop/blob/main/.agents/skills/add-wifi-card/SKILL.md)，或者直接交给开源的 [**`wifi-card-adapter` agent**](https://github.com/zheznanohana/nekodrop/blob/main/.claude/agents/wifi-card-adapter.md)。
+
+- **技能**是适配方法：识别芯片和板卡版本，判断能否复用现有后端或需要移植哪些部分，然后构建、验证双向 AirDrop 和恢复 Windows Wi-Fi。它按阶段走：点亮（按需模式）→ 提速（Block Ack / A-MPDU，[如何判断瓶颈在空口还是上游](https://github.com/zheznanohana/nekodrop/blob/main/.agents/skills/add-wifi-card/references/throughput.md)）→ 同时连 Wi-Fi → 睡眠、扫描、停止和交还网卡的稳定性。还附带[和网卡主人远程实测的流程](https://github.com/zheznanohana/nekodrop/blob/main/.agents/skills/add-wifi-card/references/field-testing.md)。
+- **agent** 按这个技能从头做到尾：读硬件 ID 或 issue，先评估再改代码，跑离线自测，最后给出改动说明和一份给网卡主人的测试步骤。它不会在你的电脑上装驱动或启动 radio，除非你明确要求并确认这台就是测试机。
+
+1. 克隆源码，在编程助手中打开 `nekodrop` 仓库根目录。技能随源码提供，无需单独安装。
+
+   ```powershell
+   git clone https://github.com/zheznanohana/nekodrop.git
+   cd nekodrop
+   ```
+
+2. 在 **设备管理器 → 网络适配器 → 网卡属性 → 详细信息 → 硬件 ID** 复制第一条完整 ID，并准备 Windows 版本。也可以用[诊断报告](../SUPPORT.zh-CN.md#反馈问题诊断报告)获取信息。
+3. 在 Claude Code 中说「用 wifi-card-adapter 适配我的网卡」交给 agent，或调用 `/add-wifi-card` 自己一步步来；在 Codex 中调用 `$add-wifi-card`。其他助手可以直接读取 [`.agents/skills/add-wifi-card/SKILL.md`](https://github.com/zheznanohana/nekodrop/blob/main/.agents/skills/add-wifi-card/SKILL.md)，也可以手动按文档操作。
+4. 不想自己动手？用 [**适配新网卡** issue 模板](../../../../issues/new?template=new_card.yml)提交硬件 ID 和诊断报告，愿意测试版本的话也请勾选。
+
+> 请用 `add-wifi-card` 评估并适配我的网卡。硬件 ID 是 `<完整硬件 ID>`，系统是 `<Windows 版本和内部版本号>`。请先判断能否复用现有后端，并以按需模式验证双向 AirDrop 为目标。
+
+实际可用范围以目标网卡的 Windows 实机结果为准。新的芯片、总线或固件接口可能需要单独移植。如需自购网卡参与社区适配，可查看 **[硬件适配补贴计划与收支记录](../SPONSOR.zh-CN.md)** 申请硬件补贴。
+
+## 安装与回退
+
+> [!WARNING]
+> **免责声明**：安装和使用 nekodrop 涉及替换或接管无线网卡驱动及系统网络组件，存在导致 Wi-Fi 异常、驱动冲突或其他系统问题的风险。**强烈建议在安装或升级前先创建 Windows 系统还原点**（开始菜单搜索「创建还原点」→ 为系统盘启用保护 → 点击「创建」），并妥善备份重要数据。本软件按「现状」提供，不作任何明示或暗示担保，使用风险与损失需自行承担。
+
+1. 确认环境：**Windows 10 2004+ / Windows 11 x64**、受支持的无线网卡、打开蓝牙。
+2. 从 **[Releases](../../../../releases/latest)** 或官方主页 **[nekodrop.studiozhe.com](https://nekodrop.studiozhe.com/)** 下载 `nekodrop-<版本>-setup.exe` 并运行（`v3.3+` 安装包仅约 **19 MB**，首次安装会按本机网卡联网拉取对应 Wi-Fi 固件并校验 SHA-256；安装包由 SignPath 签名，目前用的还是测试证书，见[代码签名政策](../CODE-SIGNING.md)；若 Windows SmartScreen 弹出提示，点击「更多信息 → 仍要运行」即可；所有二进制均由本开源仓库构建，详见[隐私说明](../PRIVACY.md)）。
+3. 点击系统托盘里的紫色小猫，打开 **允许接收**；iPhone 隔空投送设为 **所有人（10 分钟）**（或登录 Apple ID 开启「仅限联系人」）。
+4. 如需使用 **OPPO 互传**、**小米互传**、**Quick Share**、**华为分享**、**LocalSend** 或 **跨生态中继**，在 **设置 → 互传与中继** 中按需开启即可。（预览版 2.7.4 起全新安装只带 AirDrop，先在 **设置 → 插件** 里打开对应模块；升级的用户原有功能都保留。）
+
+**出问题了一键恢复**：开始菜单 → **nekodrop - restore Windows Wi-Fi**，网卡立即交还 Windows 原厂驱动。更多排查见 [常见问题](../SUPPORT.zh-CN.md)。
+
+## 界面截图
+
+<table>
+  <tr>
+    <td align="center"><img src="../screenshots/gpui-home.png" width="295" alt="全新 Rust + GPUI 主面板：雷达、拖拽与最近记录"><br><sub>全新 GPUI 主面板：Fluent 磨砂 + 雷达与拖拽收发</sub></td>
+    <td align="center"><img src="../screenshots/gpui-settings.png" width="460" alt="全新 Rust + GPUI 一体化侧栏设置页"><br><sub>一体化侧栏展开：云母背景、主题色与卡片圆角实时调节</sub></td>
+  </tr>
+</table>
+
+更多截图和全部功能说明：[使用指南](../USAGE.zh-CN.md)。
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [使用指南](../USAGE.zh-CN.md) | 全部功能、安装细节、联网方式、Wi-Fi 加密、仅限联系人、OPPO 互传 / LocalSend / 中继、更新与卸载 |
+| [常见问题](../SUPPORT.zh-CN.md) | 常见故障排查、一键回退、生成脱敏诊断报告 |
+| [网卡兼容性](../COMPATIBILITY.zh-CN.md) · [网卡状态](../CARDS.zh-CN.md) | 全部 PCI ID、固件、单卡说明与适配新网卡指南 |
+| [可发送文件类型](../FILE-TYPES.zh-CN.md) | 文件/文件夹发送规则与限制说明 |
+| [全景架构](../ARCHITECTURE.zh-CN.md) · [工作原理](../HOW-IT-WORKS.zh-CN.md) | Rust 架构图、底层原理、开发进度与从源码构建 |
+| [致谢与代码来源](../CREDITS.zh-CN.md) | 贡献者名单、上游开源代码来源与许可证 |
+| [硬件适配补贴计划与收支记录](../SPONSOR.zh-CN.md) | 社区网卡适配补贴规则、申请流程与收支明细 |
+| [模块制作指南](../MODULE-GUIDE.md) · [模块规范](../PLUGINS.md) | 自己写模块、权限和设置、上架插件商店 |
+| [隐私说明](../PRIVACY.md) | nekodrop 会连接哪些地址、发送什么数据 |
+| [代码签名政策](../CODE-SIGNING.md) | 安装包由谁签名、谁批准，目前的证书状态 |
+| [更新日志](../../CHANGELOG.md) | 稳定版与预览版完整变更记录 |
+
+## 交流群
+
+欢迎加入 nekodrop 用户 QQ 群交流和反馈真机测试结果：**1137780084**
+
+社区友链：[LINUX DO](https://linux.do/)。
+
+界面翻译（繁体中文、日语、韩语、法语、西班牙语、俄语、乌克兰语）在 [Crowdin](https://crowdin.com/project/nekodrop) 上协作，新文案先由 AI 补齐、标为待审核，欢迎熟悉当地用语的朋友直接在网页上校对和改译。
+
+欢迎在 [Issues](../../../../issues) 反馈问题，提交时请附上[诊断报告](../SUPPORT.zh-CN.md#反馈问题诊断报告)。
+
+## 赞助
+
+赞助将优先用于补贴社区贡献者自购无线网卡进行适配开发与真机测试，收支明细与申请规则公开在 **[硬件适配补贴计划与收支记录](../SPONSOR.zh-CN.md)**。
+
+<a href="https://afdian.com/a/nanohana"><img alt="爱发电" src="https://img.shields.io/badge/%E7%88%B1%E5%8F%91%E7%94%B5-nanohana-946ce6?style=for-the-badge"></a>
+<a href="https://buymeacoffee.com/nanohana"><img alt="Buy Me a Coffee" src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-nanohana-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black"></a>
+
+## 代码签名政策 / Code signing policy
+
+Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by [SignPath Foundation](https://signpath.org/).
+
+- **提交者 / Committers**：[@zheznanohana](https://github.com/zheznanohana)、[@Futaoj](https://github.com/Futaoj)
+- **审核与签名批准 / Reviewer and approver**：[@zheznanohana](https://github.com/zheznanohana)
+- **隐私政策 / Privacy policy**：[docs/PRIVACY.md](../PRIVACY.md)
+
+目前发布版用的是测试证书，正式证书签发后切换。完整内容见[代码签名政策](../CODE-SIGNING.md)。
+
+## 许可
+
+**GPL-2.0**（[LICENSE](../../LICENSE)）。桌面端适用 [GPUI 链接例外](../GPUI.md#gplv2-linking-exception)，[第三方组件](../CREDITS.zh-CN.md#许可)保留各自的许可证。
+
+### 免责声明
+
+- **独立项目与商标声明**：nekodrop 是独立开源项目，与 Apple、Microsoft、Google、华为、小米、OPPO、vivo、荣耀、Intel、MediaTek、Realtek 及任何设备或芯片厂商无任何隶属、合作或官方认可关系。AirDrop、iPhone、iPad、Mac 为 Apple Inc. 的注册商标；Windows 为 Microsoft Corporation 的商标；Intel 为 Intel Corporation 的商标；Quick Share、华为分享（Huawei Share）、小米互传（Xiaomi Share）、LocalSend 等名称及标识均归各自权利人所有，此处仅作兼容性说明。
+- **互操作研究与合规使用**：本项目仅基于公开开源驱动、公开协议文档与跨生态互操作性研究构建，不包含任何受保密协议（NDA）约束的厂商专有源码或内部资料。使用者应自行遵守所在地无线电管理、网络安全及相关法律法规。
+- **可选账号、插件与分发渠道边界**：「仅限联系人」等可选登录功能完全由用户自愿启用并在本地直连官方服务，本项目不收集、不存储、不中转任何账号凭据或传输文件；第三方插件、主题以及任何非本仓库 [GitHub Releases](https://github.com/zheznanohana/nekodrop/releases) 或官方主页 [nekodrop.studiozhe.com](https://nekodrop.studiozhe.com/) 分发的安装包均由各自发布者独立负责，与本项目无关。
+- **无担保与风险自担**：nekodrop 运行时会通过用户态代理临时接管无线网卡，属于实验性软件，依据 GPL-2.0 按「原样（AS IS）」提供，不提供任何明示或暗示担保。因安装、使用或卸载本软件引发的网络中断、系统异常、数据丢失或兼容性风险均由使用者自行承担。
+
+## 贡献者
+
+<a href="https://github.com/zheznanohana/nekodrop/graphs/contributors">
+  <img alt="nekodrop · GitHub 贡献者" src="https://contrib.rocks/image?repo=zheznanohana/NekoDrop&amp;columns=21&amp;max=500" width="100%" />
+</a>
+
+## 使用和参考的项目
+
+nekodrop 建立在这些开源项目的基础上，感谢它们的作者。
+
+- **使用、移植或打包**：[ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) · [winawdl](https://github.com/raph559/winawdl) · [devourer](https://github.com/raph559/devourer) · [OWL](https://github.com/seemoo-lab/owl) · [DropBridge](https://github.com/ndpyzwy-0w0/DropBridge) · [WirDrop](https://github.com/JungyoKim/WirDrop) · [anDrop](https://github.com/TakeruF/androp) · [quickshare-cli-py](https://github.com/adityatelange/quickshare-cli-py) · [HyperClix](https://github.com/ZeroFormStudio/HyperClix) · [GPUI](https://github.com/zed-industries/zed) · [QRCoder](https://github.com/codebude/QRCoder) · [Wintun](https://www.wintun.net/) · [TAP-Windows6](https://github.com/OpenVPN/tap-windows6)
+- **参考**：[OpenDrop](https://github.com/seemoo-lab/opendrop) · [owly](https://github.com/t4t5/owly) · [MTA-rs](https://github.com/TongWei-TV/MTA-rs) · [mtapy](https://github.com/est/mtapy) · [open_share_me](https://github.com/victorlpgazolli/open_share_me) · [Argus](https://github.com/Ray-lea/Argus) · [Windows-driver-samples](https://github.com/microsoft/Windows-driver-samples) · OpenBSD `iwx(4)` · Linux `iwlwifi`
+
+[每个项目的具体用途和许可证](../CREDITS.zh-CN.md#代码来源)
+
+## Star 趋势
+
+<a href="https://star-history.com/#zheznanohana/nekodrop&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=zheznanohana/nekodrop&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=zheznanohana/nekodrop&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=zheznanohana/nekodrop&type=Date" />
+  </picture>
+</a>
